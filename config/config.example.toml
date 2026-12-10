@@ -1,0 +1,55 @@
+[assistant]
+name = "SEXTA-FEIRA"
+language = "pt-BR"
+address_as = "chefe"   # como ela te chama, como a F.R.I.D.A.Y. faz com o Tony Stark ("" para desligar)
+
+[models]
+host = "http://127.0.0.1:11434"
+# vazio = escolher automaticamente conforme VRAM (veja diagnóstico)
+performance_model = ""
+economy_model = ""
+keep_alive = "30m"       # por quanto tempo o modelo fica na VRAM depois do último uso
+llm_preload = true       # false = não carrega o modelo ao iniciar (comandos de voz não usam o modelo; libera ~4 GB de VRAM)
+temperature = 0.6
+timeout_seconds = 120
+
+[memory]
+enabled = true
+db_path = "data/sexta_feira.db"
+context_messages = 12
+
+[logging]
+dir = "logs"
+level = "INFO"
+
+[voice]
+# O reconhecimento de voz roda na CPU para deixar a VRAM da placa de vídeo livre para o modelo de linguagem
+stt_model = "small"
+stt_device = "cpu"          # "cpu", "cuda" (placa de vídeo, precisa scripts\\install_gpu_stt.ps1) ou "auto"
+stt_compute = "int8"
+# índices dos dispositivos (veja: python -m sexta_feira --audio-devices). Comente para usar o padrão
+# mic_device = 1
+# output_device = 3
+tts_backend = "auto"     # auto = Piper se a voz estiver baixada, senão voz do Windows (SAPI)
+piper_model = "models_local/piper/pt_BR-faber-medium.onnx"
+volume = 1.0
+speed = 1.0
+conversation_timeout = 25   # segundos sem fala até voltar a aguardar a palavra de ativação
+noise_min_rms = 250         # sensibilidade do microfone: calibre com --mic-test (num notebook com microfone baixo, 40 funcionou; aumente se pegar ruído)
+end_silence_ms = 1000       # silêncio (ms) que indica fim da sua frase: menor = mais rápida, mas pode cortar pausas
+stt_threads = 4             # núcleos do reconhecimento de voz (4 é o ideal em CPUs com núcleos rápidos+lentos)
+max_spoken_sentences = 3    # fala no máximo N frases; o resto vira 'Quer que eu continue?'
+
+[service]
+ipc_port = 47615            # porta local (127.0.0.1) para controlar a assistente em segundo plano
+ollama_autostart = true     # se o Ollama não estiver rodando, tenta iniciá-lo
+
+[tools]
+# Pastas EXTRAS onde a assistente pode procurar, criar e mover arquivos
+# (Documentos, Downloads, Área de Trabalho, Imagens, Vídeos e Músicas já são permitidas).
+# extra_roots = ["C:\\Faculdade"]
+scripts_dir = "user_scripts"   # só scripts desta pasta podem ser executados (sempre com confirmação)
+
+[ui]
+enabled = true
+port = 47616        # interface holográfica em http://127.0.0.1:47616 (só neste computador)

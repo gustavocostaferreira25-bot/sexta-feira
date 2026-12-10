@@ -1,0 +1,28 @@
+# ---- ambiente e modelos (grandes; são baixados na instalação) ----
+/.venv/
+/.venv_*/
+/models_local/
+
+# ---- DADOS PESSOAIS: memória, histórico, logs, chave da interface ----
+/data/
+/logs/
+.env
+/config/config.toml
+
+# ---- python / testes ----
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- empacotamento e temporários ----
+*.zip
+*.bak
+*.tmp
+
+# ---- scripts do usuário (só o LEIAME vai para o repositório) ----
+/user_scripts/*
+!/user_scripts/LEIAME.txt
+
+# ---- sistema ----
+Thumbs.db
+.DS_Store

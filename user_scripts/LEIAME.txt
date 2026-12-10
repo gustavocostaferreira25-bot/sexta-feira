@@ -1,0 +1,2 @@
+Coloque aqui os scripts (.ps1 ou .bat) que a SEXTA-FEIRA pode executar quando você pedir
+("execute o script NOME"). Só arquivos desta pasta são executados, e sempre com sua confirmação.

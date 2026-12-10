@@ -1,0 +1,5 @@
+# Etapa 2 (voz). Requer Python 3.12 (as bibliotecas ainda não têm pacotes para 3.15).
+numpy>=1.26
+sounddevice>=0.4.6
+faster-whisper>=1.0
+piper-tts>=1.3

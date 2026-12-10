@@ -1,0 +1,5 @@
+# Etapa 1: o núcleo usa apenas a biblioteca padrão + psutil (opcional, mas recomendado)
+psutil>=5.9
+pytest>=8.0
+# Etapas futuras (instaladas só quando a etapa for implementada):
+# faster-whisper, openwakeword, piper-tts, PySide6, reportlab, python-docx, openpyxl, python-pptx

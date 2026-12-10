@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>SEXTA-FEIRA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--c:0,170,255;--ink:#cdf3ff;--dim:#6fa3b8;--bad:255,70,70;--ok:0,255,190}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;color:var(--ink);user-select:none;
+  font-family:"Segoe UI","Segoe UI Variable",system-ui,sans-serif;
+  background:radial-gradient(ellipse at 50% 42%,#07263f 0%,#030c16 58%,#000 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:linear-gradient(rgba(var(--c),.05) 1px,transparent 1px) 0 0/100% 46px,
+             linear-gradient(90deg,rgba(var(--c),.05) 1px,transparent 1px) 0 0/46px 100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:.8}47%{opacity:.8}48%{opacity:.45}50%{opacity:.85}93%{opacity:.7}94%{opacity:1}}
+.mono{font-family:"Cascadia Mono",Consolas,"Courier New",monospace}
+#app{position:relative;z-index:2;display:grid;height:100%;padding:14px;gap:14px;
+  grid-template-columns:292px 1fr 346px;grid-template-rows:62px 1fr 70px}
+.panel{position:relative;padding:14px 16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--c),.11),rgba(var(--c),.03));
+  border:1px solid rgba(var(--c),.38);box-shadow:inset 0 0 26px rgba(var(--c),.10),0 0 20px rgba(var(--c),.10);
+  clip-path:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+  backdrop-filter:blur(3px);animation:holo 7s infinite}
+@keyframes holo{0%,100%{opacity:1}52%{opacity:1}53%{opacity:.86}54%{opacity:1}}
+.panel h2{font-size:10.5px;font-weight:600;letter-spacing:.34em;color:rgb(var(--c));margin-bottom:11px;
+  text-shadow:0 0 10px rgba(var(--c),.8)}
+.panel h2::after{content:"";display:block;height:1px;margin-top:7px;background:linear-gradient(90deg,rgba(var(--c),.8),transparent)}
+#top{grid-column:1/4;display:flex;align-items:center;justify-content:space-between}
+#logo{font-size:23px;font-weight:300;letter-spacing:.42em;text-shadow:0 0 16px rgb(var(--c)),0 0 40px rgba(var(--c),.6)}
+#logo small{display:block;font-size:9.5px;letter-spacing:.5em;color:var(--dim);margin-top:3px;text-shadow:none}
+#stateBox{text-align:center}
+#stateName{font-size:19px;letter-spacing:.34em;font-weight:600;color:rgb(var(--c));text-shadow:0 0 14px rgb(var(--c))}
+#stateSub{font-size:10px;letter-spacing:.3em;color:var(--dim);margin-top:4px}
+#clock{text-align:right;font-size:21px;letter-spacing:.14em;font-weight:300}
+#clock small{display:block;font-size:10px;letter-spacing:.3em;color:var(--dim)}
+#left,#right{display:flex;flex-direction:column;gap:14px;min-height:0}
+.m{margin-bottom:10px}
+.m .l{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.22em;color:var(--dim);margin-bottom:4px}
+.m .l b{font-weight:500;color:var(--ink);letter-spacing:.08em}
+.bar{height:7px;background:rgba(var(--c),.12);border:1px solid rgba(var(--c),.25);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(var(--c),.85);box-shadow:0 0 10px rgb(var(--c));transition:width .6s}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,#000a 9px 10px)}
+.r{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.2em;color:var(--dim);padding:5px 0;border-bottom:1px solid rgba(var(--c),.12)}
+.r b{font-weight:500;color:var(--ink);letter-spacing:.06em;text-align:right;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.good{color:rgb(var(--ok))!important}.bad{color:rgb(var(--bad))!important}
+#center{position:relative;min-height:0;display:flex;flex-direction:column}
+#cv{flex:1;width:100%;min-height:0}
+#cap{height:74px;text-align:center;padding:0 10px}
+#heard{font-size:13px;letter-spacing:.12em;color:var(--dim);min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#said{font-size:17px;letter-spacing:.06em;min-height:30px;margin-top:4px;text-shadow:0 0 12px rgba(var(--c),.7)}
+#feedBox{flex:1;min-height:0;display:flex;flex-direction:column}
+#tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{min-width:0;height:28px;padding:0 14px;font-size:10px;letter-spacing:.26em;clip-path:none;background:transparent;border:1px solid rgba(var(--c),.3);color:var(--dim);text-shadow:none}
+.tab.on{color:rgb(var(--c));border-color:rgba(var(--c),.8);background:rgba(var(--c),.15);text-shadow:0 0 8px rgba(var(--c),.8)}
+#chatView{flex:1;min-height:0;display:flex;flex-direction:column}
+#chatLog{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(var(--c),.5) transparent}
+.msg{max-width:90%;padding:7px 10px;font-size:13px;line-height:1.4;word-break:break-word;border:1px solid rgba(var(--c),.32);background:rgba(var(--c),.08);animation:in .4s}
+.msg small{display:block;font-size:9px;letter-spacing:.22em;color:var(--dim);margin-bottom:3px}
+.msg.me{align-self:flex-end;border-color:rgba(var(--ok),.5);background:rgba(var(--ok),.08)}
+.msg.wait{letter-spacing:.3em;color:var(--dim)}
+#chatBar{display:flex;gap:8px;margin-top:10px}
+#chatInput{flex:1;min-width:0;height:38px;padding:0 10px;font:inherit;font-size:13px;color:var(--ink);outline:none;user-select:text;
+  background:rgba(0,10,20,.65);border:1px solid rgba(var(--c),.45)}
+#chatInput:focus{border-color:rgba(var(--c),1);box-shadow:0 0 14px rgba(var(--c),.45)}
+#chatInput:disabled{opacity:.5}
+#chatSend{min-width:82px;height:38px;padding:0 10px}
+#chatVoice{margin-top:8px;min-width:0;height:26px;padding:0 10px;font-size:9.5px;letter-spacing:.2em;align-self:flex-start;clip-path:none}
+#feed{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(var(--c),.5) transparent}
+.row{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid rgba(var(--c),.1);font-size:12.5px;line-height:1.35;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.tm{color:var(--dim);font-size:10px;min-width:54px;padding-top:2px}
+.tag{font-size:9px;letter-spacing:.16em;min-width:46px;padding-top:3px;color:rgb(var(--c))}
+.tag.erro{color:rgb(var(--bad))}.tag.acao{color:#ffb347}.tag.sexta{color:rgb(var(--ok))}
+.txt{flex:1;word-break:break-word}
+.private .txt,.private #heard,.private #said{filter:blur(7px)}
+#bottom{grid-column:1/4;display:flex;align-items:center;justify-content:center;gap:12px}
+button{font:inherit;font-size:11px;letter-spacing:.26em;font-weight:600;cursor:pointer;color:rgb(var(--c));
+  background:rgba(var(--c),.07);border:1px solid rgba(var(--c),.5);padding:0 20px;height:42px;min-width:128px;
+  clip-path:polygon(0 9px,9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);
+  text-shadow:0 0 8px rgba(var(--c),.8);transition:.2s}
+button:hover{background:rgba(var(--c),.22);box-shadow:0 0 22px rgba(var(--c),.5)}
+button.off{color:rgb(var(--bad));border-color:rgba(var(--bad),.6);background:rgba(var(--bad),.08);text-shadow:0 0 8px rgba(var(--bad),.7)}
+button.on{background:rgba(var(--c),.2)}
+#bottom button{min-width:112px;padding:0 14px}
+button.danger{margin-left:22px;color:rgb(var(--bad));border-color:rgba(var(--bad),.5)}
+#modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,6,12,.75)}
+#modal.show{display:flex}
+#modal .box{padding:26px 34px;text-align:center;min-width:380px;background:#041622;border:1px solid rgba(var(--bad),.7);
+  box-shadow:0 0 40px rgba(var(--bad),.35);clip-path:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+#modal p{letter-spacing:.14em;margin-bottom:6px}#modal small{color:var(--dim);display:block;margin-bottom:18px;letter-spacing:.1em}
+#modal button{margin:0 6px}
+@media(max-width:1020px){#app{grid-template-columns:1fr}#left,#right{display:none}#top,#bottom{grid-column:1}#logo{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top" class="panel">
+    <div id="logo">SEXTA-FEIRA<small>ASSISTENTE PESSOAL &nbsp;//&nbsp; LOCAL &nbsp;//&nbsp; PRIVADA</small></div>
+    <div id="stateBox"><div id="stateName">SEM CONEXÃO</div><div id="stateSub">AGUARDANDO O NÚCLEO</div></div>
+    <div id="clock" class="mono"><span id="time">--:--:--</span><small id="date">--</small></div>
+  </header>
+
+  <aside id="left">
+    <section class="panel"><h2>SISTEMA</h2>
+      <div class="m"><div class="l">CPU<b id="vCpu" class="mono">--</b></div><div class="bar"><i id="bCpu"></i></div></div>
+      <div class="m"><div class="l">MEMÓRIA<b id="vRam" class="mono">--</b></div><div class="bar"><i id="bRam"></i></div></div>
+      <div class="m"><div class="l">GPU<b id="vGpu" class="mono">--</b></div><div class="bar"><i id="bGpu"></i></div></div>
+      <div class="m"><div class="l">VRAM<b id="vVram" class="mono">--</b></div><div class="bar"><i id="bVram"></i></div></div>
+      <div class="m"><div class="l">TEMP. GPU<b id="vTemp" class="mono">--</b></div><div class="bar"><i id="bTemp"></i></div></div>
+      <div class="m"><div class="l">BATERIA<b id="vBat" class="mono">--</b></div><div class="bar"><i id="bBat"></i></div></div>
+      <div class="r">REDE<b id="rNet" class="mono">--</b></div>
+    </section>
+    <section class="panel" style="flex:1"><h2>NÚCLEO</h2>
+      <div class="r">MICROFONE<b id="rMic" class="mono">--</b></div>
+      <div class="r">MODO<b id="rMode" class="mono">--</b></div>
+      <div class="r">SILENCIOSO<b id="rSil" class="mono">--</b></div>
+      <div class="r">CONVERSA<b id="rConv" class="mono">--</b></div>
+      <div class="r">MODELO<b id="rModel" class="mono">--</b></div>
+      <div class="r">VOZ<b id="rVoice" class="mono">--</b></div>
+      <div class="r">ENERGIA<b id="rPow" class="mono">--</b></div>
+      <div class="r">ATIVA HÁ<b id="rUp" class="mono">--</b></div>
+      <div class="r">ALERTA<b id="rErr" class="mono">nenhum</b></div>
+    </section>
+  </aside>
+
+  <main id="center">
+    <canvas id="cv"></canvas>
+    <div id="cap"><div id="heard" class="mono">&nbsp;</div><div id="said">&nbsp;</div></div>
+  </main>
+
+  <aside id="right">
+    <section class="panel" id="feedBox">
+      <div id="tabs"><button class="tab on" id="tChat">CHAT</button><button class="tab" id="tAct">ATIVIDADE</button></div>
+      <div id="chatView">
+        <div id="chatLog"></div>
+        <div id="chatBar"><input id="chatInput" type="text" maxlength="500" autocomplete="off" placeholder="Digite uma mensagem ou comando…"><button id="chatSend">ENVIAR</button></div>
+        <button id="chatVoice">VOZ NO CHAT: DESLIGADA</button>
+      </div>
+      <div id="feed" class="mono" style="display:none;flex:1;overflow:auto;min-height:0"></div>
+    </section>
+  </aside>
+
+  <footer id="bottom" class="panel">
+    <button id="bPause">PAUSAR</button>
+    <button id="bRest">REPOUSO</button>
+    <button id="bMic">MICROFONE</button>
+    <button id="bSil">SILENCIOSO</button>
+    <button id="bPow">ENERGIA: AUTO</button>
+    <button id="bPriv">PRIVACIDADE</button>
+    <button id="bQuit" class="danger">ENCERRAR</button>
+  </footer>
+</div>
+
+<div id="modal"><div class="box"><p>ENCERRAR A SEXTA-FEIRA?</p><small>Ela deixará de escutar até ser iniciada novamente.</small>
+  <button id="mYes" class="danger">CONFIRMAR</button><button id="mNo">CANCELAR</button></div></div>
+
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const ADDRESS = "__ADDRESS__";
+const $ = id => document.getElementById(id);
+
+/* Cada estado tem cor, velocidade e energia próprias. O desenho só "escuta" quando o microfone está realmente ativo. */
+const STATES = {
+  "DESLIGADA":            {c:[90,100,110],  speed:0.0,  energy:0.05, sub:"NÚCLEO DESLIGADO"},
+  "INICIANDO":            {c:[255,176,0],   speed:1.6,  energy:0.55, sub:"CARREGANDO MÓDULOS"},
+  "ONLINE":               {c:[0,170,255],   speed:0.5,  energy:0.35, sub:"SISTEMAS ATIVOS"},
+  "AGUARDANDO ATIVAÇÃO":  {c:[0,150,235],   speed:0.35, energy:0.30, sub:'DIGA "SEXTA-FEIRA"'},
+  "ESCUTANDO":            {c:[0,255,200],   speed:0.6,  energy:0.60, sub:"OUVINDO VOCÊ"},
+  "PROCESSANDO":          {c:[255,222,0],   speed:2.4,  energy:0.75, sub:"INTERPRETANDO"},
+  "EXECUTANDO TAREFA":    {c:[255,140,0],   speed:1.9,  energy:0.75, sub:"EXECUTANDO"},
+  "FALANDO":              {c:[140,226,255], speed:0.8,  energy:0.95, sub:"RESPONDENDO"},
+  "MODO SILENCIOSO":      {c:[175,130,255], speed:0.35, energy:0.30, sub:"SEM VOZ"},
+  "ECONOMIA DE ENERGIA":  {c:[110,200,110], speed:0.2,  energy:0.20, sub:"CONSUMO REDUZIDO"},
+  "REPOUSO":              {c:[100,112,128], speed:0.08, energy:0.10, sub:"MODELOS DESCARREGADOS"},
+  "PAUSADA":              {c:[225,130,50],  speed:0.05, energy:0.15, sub:"ESCUTA SUSPENSA"},
+  "ERRO":                 {c:[255,60,60],   speed:0.7,  energy:0.70, sub:"ATENÇÃO NECESSÁRIA"},
+  "SEM CONEXÃO":          {c:[90,100,110],  speed:0.0,  energy:0.05, sub:"AGUARDANDO O NÚCLEO"},
+};
+const S = {state:"SEM CONEXÃO", status:{}, metrics:{}, conn:false, private:false, errUntil:0, chatVoice:false, waitEl:null, waitTimer:null};
+const cur = {r:90, g:100, b:110, energy:0.05, speed:0};
+const NB = 72, bars = new Array(NB).fill(0);
+let rawLevel = 0, smoothLevel = 0, ang = 0, tPrev = 0, lastLevelAt = 0;
+
+/* ---------- comunicação ---------- */
+function post(cmd){
+  return fetch("/api/cmd", {method:"POST", headers:{"Content-Type":"application/json","X-Token":TOKEN},
+                            body:JSON.stringify({cmd})}).catch(() => {});
+}
+function connect(){
+  const es = new EventSource("/events?token=" + TOKEN);
+  es.addEventListener("open", () => { S.conn = true; });
+  es.addEventListener("error", () => { S.conn = false; setState("SEM CONEXÃO"); });
+  es.addEventListener("snapshot", e => { const d = JSON.parse(e.data); S.conn = true; applyStatus(d.status);
+    setMetrics(d.metrics || {}); $("feed").textContent = ""; $("chatLog").textContent = ""; (d.history || []).forEach(addLog); setState(d.status.state || "ONLINE"); });
+  es.addEventListener("state", e => { const d = JSON.parse(e.data); applyStatus(d.status); setState(d.state); });
+  es.addEventListener("flags", e => applyStatus(JSON.parse(e.data).status));
+  es.addEventListener("metrics", e => setMetrics(JSON.parse(e.data)));
+  es.addEventListener("level", e => { rawLevel = JSON.parse(e.data).v; lastLevelAt = performance.now(); });
+  es.addEventListener("log", e => addLog(JSON.parse(e.data)));
+  return es;
+}
+
+/* ---------- painéis ---------- */
+function setState(name){
+  if(!STATES[name]) name = "ONLINE";
+  S.state = name;
+  $("stateName").textContent = name;
+  $("stateSub").textContent = STATES[name].sub;
+  document.title = "SEXTA-FEIRA · " + name;
+}
+function meter(id, pct, text){
+  $("b" + id).style.width = Math.max(0, Math.min(100, pct || 0)) + "%";
+  $("v" + id).textContent = text;
+}
+function setMetrics(m){
+  S.metrics = m;
+  if(m.cpu !== undefined) meter("Cpu", m.cpu, Math.round(m.cpu) + "%");
+  if(m.ram !== undefined) meter("Ram", m.ram, Math.round(m.ram) + "%  " + (m.ram_gb ?? "") + " GB");
+  if(m.gpu !== undefined) meter("Gpu", m.gpu, Math.round(m.gpu) + "%");
+  if(m.vram_total) meter("Vram", 100 * m.vram_used / m.vram_total, Math.round(m.vram_used) + " / " + Math.round(m.vram_total) + " MB");
+  if(m.temp !== undefined) meter("Temp", (m.temp - 30) / 60 * 100, Math.round(m.temp) + " °C");
+  if(m.battery !== undefined) meter("Bat", m.battery, m.battery + "%" + (m.plugged ? "  ⚡ TOMADA" : "  BATERIA"));
+  if(m.net !== undefined){ $("rNet").textContent = m.net ? "CONECTADA" : "SEM INTERNET"; $("rNet").className = "mono " + (m.net ? "good" : "bad"); }
+}
+function fmtUp(s){ s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + " h " + m + " min" : m + " min " + (s % 60) + " s"; }
+const MODES = {active:"ATIVA", paused:"PAUSADA", rest:"REPOUSO", starting:"INICIANDO", failed:"FALHA", stopped:"ENCERRADA"};
+function applyStatus(st){
+  S.status = st || {};
+  const mic = $("rMic");
+  mic.textContent = st.mic_active ? "ATIVO" : (st.mic_enabled ? "ABRINDO" : "DESLIGADO");
+  mic.className = "mono " + (st.mic_active ? "good" : "bad");
+  $("rMode").textContent = MODES[st.mode] || "--";
+  $("rSil").textContent = st.silent ? "LIGADO" : "DESLIGADO";
+  $("rConv").textContent = st.conversation ? "EM ANDAMENTO" : "EM ESPERA";
+  $("rModel").textContent = st.model || "--";
+  $("rVoice").textContent = (st.voice || "--").toUpperCase();
+  $("rUp").textContent = fmtUp(st.uptime_s);
+  const er = $("rErr"); er.textContent = st.error ? String(st.error).slice(0, 60) : "nenhum"; er.className = "mono " + (st.error ? "bad" : "");
+  $("bPause").textContent = st.mode === "paused" ? "RETOMAR" : "PAUSAR";
+  $("bRest").textContent = st.mode === "rest" ? "ACORDAR" : "REPOUSO";
+  $("bMic").textContent = st.mic_enabled ? "MICROFONE LIGADO" : "MICROFONE DESLIGADO";
+  $("bMic").className = st.mic_enabled ? "on" : "off";
+  $("bSil").className = st.silent ? "on" : "";
+  $("bPause").disabled = !(st.mode === "active" || st.mode === "paused");
+  const pw = st.power || {};
+  $("rPow").textContent = (pw.mode || "--").toUpperCase() + (pw.pref && pw.pref !== "auto" ? " · MANUAL" : " · AUTO")
+                          + (pw.plugged === false ? " · BATERIA" : pw.plugged === true ? " · TOMADA" : "");
+  $("rPow").className = "mono " + (pw.mode === "economia" ? "good" : "");
+  $("bPow").textContent = "ENERGIA: " + (pw.pref || "auto").toUpperCase();
+  const canChat = S.conn && (st.mode === "active" || st.mode === "paused");
+  $("chatInput").disabled = !canChat; $("chatSend").disabled = !canChat;
+  $("chatInput").placeholder = canChat ? "Digite uma mensagem ou comando…" : (st.mode === "rest" ? "Em repouso: acorde a assistente para conversar" : "Aguardando a assistente…");
+}
+const TAGS = {voce:"VOCÊ", sexta:"SEXTA", acao:"AÇÃO", erro:"ERRO"};
+function addLog(e){
+  const row = document.createElement("div"); row.className = "row";
+  const tm = document.createElement("span"); tm.className = "tm"; tm.textContent = e.t;
+  const tg = document.createElement("span"); tg.className = "tag " + e.k; tg.textContent = TAGS[e.k] || e.k;
+  const tx = document.createElement("span"); tx.className = "txt"; tx.textContent = e.x;       // textContent: nunca interpreta HTML
+  row.appendChild(tm); row.appendChild(tg); row.appendChild(tx);
+  const feed = $("feed"); feed.prepend(row);
+  while(feed.children.length > 80) feed.removeChild(feed.lastChild);
+  if(e.k === "voce") $("heard").textContent = "VOCÊ › " + e.x;
+  if(e.k === "sexta") $("said").textContent = e.x;
+  if(e.k === "erro") S.errUntil = performance.now() + 4000;
+  addChat(e);
+}
+/* ---------- chat ---------- */
+function clearWait(){ if(S.waitEl){ $("chatLog").removeChild(S.waitEl); S.waitEl = null; } if(S.waitTimer){ clearTimeout(S.waitTimer); S.waitTimer = null; } }
+function showWait(){
+  clearWait();
+  const w = document.createElement("div"); w.className = "msg wait"; w.textContent = "···"; S.waitEl = w;
+  $("chatLog").appendChild(w); $("chatLog").scrollTop = $("chatLog").scrollHeight;
+  S.waitTimer = setTimeout(clearWait, 60000);                      // se nada vier em 60 s, some sozinho
+}
+function addChat(e){
+  if(e.k !== "voce" && e.k !== "sexta") return;
+  const log = $("chatLog");
+  if(e.k === "sexta") clearWait();
+  const m = document.createElement("div"); m.className = "msg " + (e.k === "voce" ? "me" : "ai");
+  const who = document.createElement("small"); who.textContent = (e.k === "voce" ? "VOCÊ" : "SEXTA-FEIRA") + (e.t ? "  ·  " + e.t : "");
+  const tx = document.createElement("span"); tx.className = "txt"; tx.textContent = e.x;          // textContent: nunca interpreta HTML
+  m.appendChild(who); m.appendChild(tx); log.appendChild(m);
+  while(log.children.length > 120) log.removeChild(log.children[0]);
+  log.scrollTop = log.scrollHeight;
+}
+function sendChat(){
+  const box = $("chatInput"), text = (box.value || "").trim();
+  if(!text || box.disabled) return;
+  box.value = ""; showWait();
+  fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json","X-Token":TOKEN},
+                      body:JSON.stringify({text, speak:S.chatVoice})})
+    .then(r => (r && r.json) ? r.json() : {})
+    .then(j => { if(j && j.ok === false){ clearWait(); addChat({k:"sexta", t:"", x:j.error || "Não consegui enviar a mensagem."}); } })
+    .catch(() => clearWait());
+}
+function showTab(which){
+  $("chatView").style.display = which === "chat" ? "flex" : "none";
+  $("feed").style.display = which === "chat" ? "none" : "block";
+  $("tChat").className = "tab" + (which === "chat" ? " on" : ""); $("tAct").className = "tab" + (which === "chat" ? "" : " on");
+}
+$("tChat").addEventListener("click", () => showTab("chat"));
+$("tAct").addEventListener("click", () => showTab("act"));
+$("chatSend").addEventListener("click", sendChat);
+$("chatInput").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ if(e.preventDefault) e.preventDefault(); sendChat(); } });
+$("chatVoice").addEventListener("click", () => { S.chatVoice = !S.chatVoice; $("chatVoice").textContent = "VOZ NO CHAT: " + (S.chatVoice ? "LIGADA" : "DESLIGADA"); $("chatVoice").className = S.chatVoice ? "on" : ""; });
+
+/* ---------- controles ---------- */
+$("bPause").addEventListener("click", () => post(S.status.mode === "paused" ? "resume" : "pause"));
+$("bRest").addEventListener("click", () => post(S.status.mode === "rest" ? "wake" : "rest"));
+$("bMic").addEventListener("click", () => post(S.status.mic_enabled ? "mic_off" : "mic_on"));
+$("bSil").addEventListener("click", () => post(S.status.silent ? "silent_off" : "silent_on"));
+$("bPow").addEventListener("click", () => { const p = (S.status.power || {}).pref || "auto"; post(p === "auto" ? "power_eco" : p === "economia" ? "power_perf" : "power_auto"); });
+$("bPriv").addEventListener("click", () => { S.private = !S.private; document.body.classList.toggle("private", S.private); $("bPriv").className = S.private ? "on" : ""; });
+$("bQuit").addEventListener("click", () => $("modal").classList.add("show"));
+$("mNo").addEventListener("click", () => $("modal").classList.remove("show"));
+$("mYes").addEventListener("click", () => { $("modal").classList.remove("show"); post("quit"); });
+function tickClock(){
+  const d = new Date();
+  $("time").textContent = d.toLocaleTimeString("pt-BR");
+  $("date").textContent = d.toLocaleDateString("pt-BR", {weekday:"long", day:"2-digit", month:"long"}).toUpperCase();
+}
+setInterval(tickClock, 1000); tickClock();
+
+/* ---------- holograma ---------- */
+const cv = $("cv"), ctx = cv.getContext("2d");
+let W = 800, H = 600, DPR = 1;
+const ACTIVE = new Set(["ESCUTANDO", "PROCESSANDO", "EXECUTANDO TAREFA", "FALANDO", "INICIANDO"]);
+let lastDraw = 0, lastLP = null;
+function lowPower(){ return !!(S.status.power && S.status.power.mode === "economia"); }   // bateria (ou escolha manual): desenho leve
+function frameMs(){ return lowPower() ? 90 : (ACTIVE.has(S.state) ? 33 : 55); }            // ~11 / 30 / 18 quadros por segundo
+function resize(){
+  DPR = lowPower() ? 1 : (window.devicePixelRatio || 1);
+  W = cv.clientWidth || cv.parentElement.clientWidth || 800; H = cv.clientHeight || cv.parentElement.clientHeight || 600;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+}
+window.addEventListener("resize", resize); resize();
+
+const MER = 12, PAR = [-60, -30, 0, 30, 60];
+const parts = Array.from({length: 70}, () => ({a: Math.random() * 6.283, r: Math.random(), y: Math.random(), s: .05 + Math.random() * .12}));
+function rgba(a){ return "rgba(" + (cur.r | 0) + "," + (cur.g | 0) + "," + (cur.b | 0) + "," + Math.max(0, Math.min(1, a)).toFixed(3) + ")"; }
+function proj(lat, lon, rot, tilt){                         // ponto da esfera -> tela (ortográfica) + profundidade
+  const la = lat * Math.PI / 180, lo = lon + rot;
+  let x = Math.cos(la) * Math.sin(lo), y = Math.sin(la), z = Math.cos(la) * Math.cos(lo);
+  const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+  return [x, y2, z2];
+}
+function lerp(a, b, k){ return a + (b - a) * k; }
+
+function draw(now){
+  const LP = lowPower();
+  if(LP !== lastLP){ lastLP = LP; resize(); }
+  const dt = Math.min(0.12, (now - tPrev) / 1000 || 0.016); tPrev = now;
+  const tgt = STATES[S.state] || STATES["ONLINE"];
+  const k = Math.min(1, dt * 3.5);
+  cur.r = lerp(cur.r, tgt.c[0], k); cur.g = lerp(cur.g, tgt.c[1], k); cur.b = lerp(cur.b, tgt.c[2], k);
+  cur.energy = lerp(cur.energy, tgt.energy, k); cur.speed = lerp(cur.speed, tgt.speed, k);
+  document.documentElement.style.setProperty("--c", (cur.r | 0) + "," + (cur.g | 0) + "," + (cur.b | 0));   // a interface inteira muda de cor com o estado
+  ang += dt * cur.speed;
+  const t = now / 1000;
+  const micOn = !!S.status.mic_active && S.conn;
+  const fresh = now - lastLevelAt < 600;
+  const lvTarget = micOn && fresh ? Math.max(0, Math.min(1, Math.log10(1 + rawLevel) / 3.4)) : 0;
+  smoothLevel = lerp(smoothLevel, lvTarget, Math.min(1, dt * 14));
+  const speaking = S.state === "FALANDO", listening = micOn && (S.state === "ESCUTANDO" || S.state === "AGUARDANDO ATIVAÇÃO");
+  const fl = S.state === "ERRO" || now < S.errUntil ? 0.7 + 0.3 * Math.random() : 0.93 + 0.07 * Math.random();
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H * 0.48;
+  // o raio é limitado pela largura E pela altura: o anel externo (1,78 R + 11) cabe acima e abaixo, e o texto sob a base também
+  const R = Math.max(40, Math.min(W * 0.235, (cy - 18) / 1.78, (H - cy - 8) / 1.97));
+  const baseY = cy + R * 1.55;
+
+  // feixe de projeção + base do holograma
+  const g = ctx.createLinearGradient(0, baseY, 0, cy - R);
+  g.addColorStop(0, rgba(0.22 * fl)); g.addColorStop(1, rgba(0));
+  ctx.fillStyle = g; ctx.beginPath();
+  ctx.moveTo(cx - R * 0.95, baseY); ctx.lineTo(cx + R * 0.95, baseY); ctx.lineTo(cx + R * 0.55, cy - R * 0.9); ctx.lineTo(cx - R * 0.55, cy - R * 0.9);
+  ctx.closePath(); ctx.fill();
+  for(let i = 0; i < 4; i++){
+    const rr = R * (0.55 + i * 0.28);
+    ctx.strokeStyle = rgba((0.55 - i * 0.1) * fl); ctx.lineWidth = i === 0 ? 2 : 1;
+    ctx.beginPath(); ctx.ellipse(cx, baseY, rr, rr * 0.16, 0, 0, 6.283); ctx.stroke();
+  }
+  ctx.strokeStyle = rgba(0.25 * fl); ctx.lineWidth = 1;
+  for(let i = 0; i < 24; i++){ const a = i / 24 * 6.283 + ang * 0.2;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * 0.55, baseY + Math.sin(a) * R * 0.09);
+    ctx.lineTo(cx + Math.cos(a) * R * 1.4, baseY + Math.sin(a) * R * 0.22); ctx.stroke(); }
+
+  // partículas subindo no feixe (desligadas no modo economia)
+  for(const p of (LP ? [] : parts)){
+    p.y -= dt * p.s * (0.4 + cur.energy * 1.5); if(p.y < 0){ p.y = 1; p.a = Math.random() * 6.283; p.r = Math.random(); }
+    const py = lerp(baseY, cy - R * 1.2, 1 - p.y), spread = lerp(R * 0.95, R * 0.5, 1 - p.y) * p.r;
+    ctx.fillStyle = rgba((0.2 + 0.6 * p.y) * fl); ctx.fillRect(cx + Math.cos(p.a + ang * .3) * spread, py, 2, 2);
+  }
+
+  // globo de arame
+  const tilt = 0.38, rot = ang * 0.8;
+  ctx.lineWidth = 1.2;
+  const mer = LP ? 8 : MER, laStep = LP ? 12 : 6, loStep = LP ? 16 : 8;
+  for(let m = 0; m < mer; m++){
+    const lon = m / mer * 2 * Math.PI; let prev = null;
+    for(let la = -90; la <= 90; la += laStep){
+      const [x, y, z] = proj(la, lon, rot, tilt);
+      if(prev){ ctx.strokeStyle = rgba((0.10 + 0.55 * (z + 1) / 2) * fl); ctx.beginPath();
+        ctx.moveTo(cx + prev[0] * R, cy - prev[1] * R); ctx.lineTo(cx + x * R, cy - y * R); ctx.stroke(); }
+      prev = [x, y, z];
+    }
+  }
+  for(const la of PAR){
+    let prev = null;
+    for(let lo = 0; lo <= 360; lo += loStep){
+      const [x, y, z] = proj(la, lo * Math.PI / 180, rot, tilt);
+      if(prev){ ctx.strokeStyle = rgba((0.10 + 0.55 * (z + 1) / 2) * fl); ctx.beginPath();
+        ctx.moveTo(cx + prev[0] * R, cy - prev[1] * R); ctx.lineTo(cx + x * R, cy - y * R); ctx.stroke(); }
+      prev = [x, y, z];
+    }
+  }
+  ctx.strokeStyle = rgba(0.7 * fl); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+
+  // linha de varredura (só no modo desempenho)
+  if(!LP){ const sy = cy + Math.sin(t * 0.9) * R * 0.95, sw = Math.sqrt(Math.max(0, R * R - (sy - cy) ** 2));
+  const sg = ctx.createLinearGradient(cx - sw, 0, cx + sw, 0);
+  sg.addColorStop(0, rgba(0)); sg.addColorStop(0.5, rgba(0.85 * fl)); sg.addColorStop(1, rgba(0));
+  ctx.strokeStyle = sg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - sw, sy); ctx.lineTo(cx + sw, sy); ctx.stroke(); }
+
+  // núcleo pulsante
+  const pulse = 0.5 + 0.5 * Math.sin(t * (1.2 + cur.speed * 1.5)), core = R * (0.16 + 0.08 * cur.energy + 0.05 * pulse + 0.22 * smoothLevel);
+  const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, core * 2.4);
+  cg.addColorStop(0, rgba(0.95 * fl)); cg.addColorStop(0.35, rgba(0.35 * fl)); cg.addColorStop(1, rgba(0));
+  ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, core * 2.4, 0, 6.283); ctx.fill();
+
+  // anéis de HUD (segmentos que giram em sentidos opostos)
+  const rings = [[1.22, 36, 0.55, 1, 2.4], [1.42, 48, 0.40, -1, 1.5], [1.64, 24, 0.30, 1, 1.1]];
+  for(const [rm, segs, al, dir, lw] of rings){
+    const rr = R * rm; ctx.lineWidth = lw; ctx.strokeStyle = rgba(al * fl);
+    for(let i = 0; i < segs; i++){
+      if((i * 7 + (rm * 10 | 0)) % 5 === 0) continue;                 // vãos
+      const a0 = i / segs * 6.283 + ang * dir * 0.6, a1 = a0 + 6.283 / segs * 0.62;
+      ctx.beginPath(); ctx.arc(cx, cy, rr, a0, a1); ctx.stroke();
+    }
+  }
+  ctx.strokeStyle = rgba(0.35 * fl); ctx.lineWidth = 1;
+  const TK = LP ? 60 : 120;
+  for(let i = 0; i < TK; i++){ const a = i / TK * 6.283 - ang * 0.15, r0 = R * 1.78, r1 = r0 + (i % 5 === 0 ? 11 : 5);
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke(); }
+
+  // visualizador de áudio em anel: nível REAL do microfone ao escutar; pulso suave ao falar; quase parado nos demais casos
+  for(let i = NB - 1; i > 0; i--) bars[i] = bars[i] * 0.72 + bars[i - 1] * 0.28;
+  bars[0] = listening ? smoothLevel : (speaking ? 0.35 + 0.25 * Math.sin(t * 7) : 0);
+  ctx.lineWidth = 2.2;
+  for(let i = 0; i < NB; i++){
+    const a = i / NB * 6.283 - Math.PI / 2, idx = Math.min(NB - 1, Math.floor(Math.abs(i - NB / 2) / (NB / 2) * (NB - 1)));
+    let amp = bars[idx];
+    if(speaking) amp = 0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 6 + i * 0.55)) * (0.6 + 0.4 * Math.sin(t * 2.1 + i * 0.2)) + bars[idx] * 0.4;
+    const r0 = R * 1.12, r1 = r0 + 3 + amp * R * 0.34;
+    ctx.strokeStyle = rgba((0.35 + 0.65 * Math.min(1, amp * 2)) * fl);
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
+  }
+
+  // rótulos e pequenos readouts ao redor
+  ctx.font = "11px Consolas, monospace"; ctx.fillStyle = rgba(0.85 * fl); ctx.textAlign = "left";
+  ctx.fillText("F.R.I.D.A.Y  //  " + (S.conn ? "LINK ATIVO" : "SEM LINK"), 14, 20);
+  ctx.textAlign = "right";
+  ctx.fillText((S.status.model || "--").toUpperCase().slice(0, 28) + (lowPower() ? "  ·  ECONOMIA" : ""), W - 14, 20);
+  ctx.textAlign = "center"; ctx.fillStyle = rgba(0.7 * fl);
+  ctx.fillText(ADDRESS ? "PRONTA PARA SERVIR, " + ADDRESS.toUpperCase() : "PRONTA PARA SERVIR", cx, baseY + R * 0.42);
+
+  // falha de holograma ocasional
+  if(!LP && (Math.sin(t * 0.71) > 0.995 || now < S.errUntil)){
+    for(let i = 0; i < 3; i++){ const gy = cy - R + Math.random() * R * 2;
+      ctx.fillStyle = rgba(0.18); ctx.fillRect(cx - R * 1.4 + (Math.random() - .5) * 18, gy, R * 2.8, 2 + Math.random() * 3); }
+  }
+}
+function loop(now){
+  // janela escondida/minimizada: não desenha nada. O "- 8" dá meio quadro de folga (60 Hz = 16,7 ms por quadro).
+  if(!document.hidden && now - lastDraw >= frameMs() - 8){ lastDraw = now; draw(now); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+setState("SEM CONEXÃO");
+connect();
+</script>
+</body>
+</html>
